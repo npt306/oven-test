@@ -54,8 +54,8 @@ This project provides a complete backend solution for product management with th
 
 ### 1. Clone Repository
 ```bash
-git clone <repository-url>
-cd oven
+git clone https://github.com/npt306/oven-test.git
+cd oven-test
 ```
 
 ### 2. Setup Database
@@ -72,18 +72,7 @@ npm install
 
 ### 4. Environment Configuration
 Create `.env` file in `product-api` directory:
-```env
-# Database Configuration
-DB_HOST=localhost
-DB_PORT=5432
-DB_USERNAME=postgres
-DB_PASSWORD=postgres
-DB_NAME=product_db
-
-# Application Configuration
-PORT=3000
-NODE_ENV=development
-```
+Copy `.env.example` to `.env `
 
 ### 5. Build & Run
 
@@ -324,7 +313,7 @@ src/
 ## 📁 Project Structure
 
 ```
-oven/
+oven-test/
 ├── product-api/              # Main API application
 │   ├── src/
 │   │   ├── common/          # Shared components
