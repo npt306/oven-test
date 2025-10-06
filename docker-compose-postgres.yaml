@@ -1,0 +1,48 @@
+services:
+  db:
+    image: postgres:17
+    container_name: postgres-db
+    restart: unless-stopped
+    ports: 
+      - 5432:5432
+    environment:
+      POSTGRES_PASSWORD: postgres_password
+      POSTGRES_USER: postgres_user
+      POSTGRES_DB: product_db
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+    networks:
+      - default
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 1m30s
+      timeout: 30s
+      retries: 5
+      start_period: 30s
+
+  adminer:
+    image: adminer:5.4.0
+    container_name: adminer
+    restart: unless-stopped
+    ports:
+      - 8080:8080
+    depends_on:
+      - db
+    networks:
+      - default
+    environment:
+      ADMINER_DEFAULT_DB_DRIVER: pgsql
+      ADMINER_DEFAULT_DB_HOST: db
+      ADMINER_DEFAULT_DB_PORT: 5432
+      ADMINER_DEFAULT_DB_NAME: product_db
+      ADMINER_DEFAULT_DB_USERNAME: postgres_user
+      ADMINER_DEFAULT_DB_PASSWORD: postgres_password
+
+volumes:
+  postgres-data:
+    driver: local
+
+networks:
+  default:
+    driver: bridge
